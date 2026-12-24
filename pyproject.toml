@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invoice-idp"
+version = "0.1.0"
+description = "Evidence-based invoice extraction and human review"
+requires-python = ">=3.10"
+dependencies = ["pdfplumber>=0.11,<0.12", "reportlab>=4,<5", "Pillow>=10,<14", "matplotlib>=3.8,<4"]
+
+[project.optional-dependencies]
+notebook = ["jupyter>=1,<2"]
+
+[project.scripts]
+invoice-idp = "invoice_idp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,29 @@
+name: Validate document-processing benchmark
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - run: python -m pip install -e '.[notebook]'
+      - run: python -m unittest discover -s tests -v
+      - name: Audit checked-in results
+        run: python scripts/verify_results.py
+      - name: Reproduce complete benchmark
+        env:
+          OMP_THREAD_LIMIT: '1'
+        run: |
+          invoice-idp benchmark --data build/documents --output build/reproduced
+          python scripts/verify_results.py build/reproduced
+      - name: Verify notebook
+        run: jupyter nbconvert --to notebook --execute notebooks/analysis.ipynb --output executed.ipynb --output-dir build
