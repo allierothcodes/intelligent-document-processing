@@ -28,6 +28,10 @@ At the default score threshold the layout-aware gate reviewed 41/60 records. All
 
 ![Risk and coverage](results/risk_coverage.svg)
 
+### Cross-platform reproduction
+
+A December 29, 2026 macOS run (Python 3.13.7, Tesseract 5.5.2, pdfplumber 0.11.11) passed all 11 tests, both independent result audits, a full 120-document benchmark and notebook execution. On the 60 evaluation documents, layout-aware field accuracy was 96.25%, exact document accuracy was 78.33% and coverage was 41.67% (25/60), with no observed unsafe acceptances. The original reference figures above remain unchanged. OCR and PDF-rendering versions can affect extraction and the heuristic review gate; these results do not establish production safety.
+
 ## Pipeline
 
 ```mermaid
@@ -78,6 +82,10 @@ The corpus is synthetic with known label vocabulary and controlled templates; he
 
 See [data provenance](docs/data.md) and [methodology](docs/methodology.md) before interpreting results. A public-data validation study is a logical next step rather than a completed deliverable.
 
-## Publication
+## Copyright & usage
 
-This is an independently created portfolio project. AI assistance was used for collaborative implementation and documentation; owner review and licensing decisions are pending. No external dataset redistribution is involved. Keep private until explicit publication approval.
+Copyright © 2026 Allie Roth. All rights reserved in original material to the extent those rights are held.
+
+This repository is prepared for professional portfolio and technical evaluation purposes. AI assistance was used for collaborative implementation and documentation. No open-source license is granted. Except as permitted by applicable law, GitHub's Terms of Service, or applicable third-party licenses, reproduction, redistribution, modification and commercial use of the original material require prior written permission.
+
+Third-party software remains subject to its respective licenses and terms. Dependencies are installed separately rather than bundled; this notice does not claim exclusive rights in third-party or AI-generated material. The benchmark uses procedurally generated fictional invoices, not external or confidential documents.
