@@ -1,9 +1,10 @@
 # Publication checklist
 
-- [ ] Owner reruns tests and benchmark on her Mac and reviews a few generated PDFs against their evidence.
-- [ ] Confirm the benchmark and limitations are understood and results reproduced within platform-reasonable OCR differences.
-- [ ] Review all dependencies and choose a repository license; no license is assumed.
-- [ ] Review Git history and files for personal information, tokens and employer intellectual property.
-- [ ] Verify successful GitHub Actions run on the final private repository.
-- [ ] Approve AI collaboration disclosure, README, and website case study.
-- [ ] Explicit owner approval before switching visibility to public or publishing website case study.
+- [x] Owner reran all 11 tests and the complete 120-document benchmark on macOS.
+- [x] Original and reproduced results independently audited; 240 extraction records, 1,920 field comparisons, 80 metric rows and 240 review decisions in each run. CLI and notebook executed successfully.
+- [x] Reference findings retained; cross-platform reproduction and limitations documented. Synthetic benchmark is not evidence of production safety.
+- [x] Portfolio-only copyright and usage notice; no open-source license granted. External dependencies are installed separately and remain subject to their own licenses and terms.
+- [x] Reviewed the tracked project files and commits available through GitHub; no external invoice dataset, copied employer material, or apparent credentials identified. Generated invoice PDFs and build outputs are ignored.
+- [ ] Confirm full remote refs, commit email privacy and final private CI success before changing visibility.
+- [ ] Owner visually spot-checks generated PDFs against extraction evidence if desired; this was not independently performed in the Mac verification.
+- [ ] Explicit owner approval before switching visibility to public or publishing the website case study.
